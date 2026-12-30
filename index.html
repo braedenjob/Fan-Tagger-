@@ -134,6 +134,12 @@ select.fld option{background:var(--bg3);}
 
 /* ── Building pills ── */
 .bld-row{display:flex;gap:6px;flex-wrap:wrap;}
+body.spectator .edit-only{display:none!important;}
+#btn-edit-toggle{background:rgba(13,18,25,0.9);border:1px solid var(--border);color:var(--text);
+  padding:7px 12px;border-radius:12px;font-family:inherit;font-size:12px;font-weight:700;
+  letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;gap:5px;
+  -webkit-tap-highlight-color:transparent;flex-shrink:0;}
+#btn-edit-toggle.on{background:rgba(0,229,255,0.18);border-color:#00E5FF88;color:#00E5FF;}
 .bldg-chip{padding:5px 11px;border-radius:16px;border:1px solid rgba(255,255,255,0.15);
   background:rgba(11,15,20,0.82);color:rgba(255,255,255,0.5);font-family:'IBM Plex Mono',monospace;
   font-size:11px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);
@@ -223,6 +229,7 @@ select.fld option{background:var(--bg3);}
     </button>
   </div>
   <div style="display:flex;align-items:center;gap:6px;padding-right:10px;flex-shrink:0;">
+    <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ EDIT</button>
     <button onclick="toggleToolbar(event)" id="btn-tools"
       style="background:rgba(13,18,25,0.9);border:1px solid var(--border);color:var(--text);
         padding:7px 14px;border-radius:12px;font-family:inherit;font-size:12px;font-weight:700;
@@ -241,18 +248,18 @@ select.fld option{background:var(--bg3);}
 
   <div style="padding:4px 8px 8px;font-size:9px;color:var(--text3);letter-spacing:0.1em;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--border);margin-bottom:4px;">TOOLS</div>
 
-  <div class="tool-row" id="btn-draw-mode" onclick="toggleMode();closeToolbar()">
+  <div class="tool-row edit-only" id="btn-draw-mode" onclick="toggleMode();closeToolbar()">
     <span class="tool-icon" id="draw-mode-icon">✏️</span><span id="draw-mode-label">Draw Mode: OFF</span>
   </div>
-  <div style="height:1px;background:var(--border);margin:4px 0;"></div>
-  <div class="tool-row" id="btn-undo" onclick="undo()" style="opacity:0.3">
+  <div class="edit-only" style="height:1px;background:var(--border);margin:4px 0;"></div>
+  <div class="tool-row edit-only" id="btn-undo" onclick="undo()" style="opacity:0.3">
     <span class="tool-icon">↩</span><span>Undo</span>
   </div>
-  <div class="tool-row" id="btn-redo" onclick="redo()" style="opacity:0.3">
+  <div class="tool-row edit-only" id="btn-redo" onclick="redo()" style="opacity:0.3">
     <span class="tool-icon">↪</span><span>Redo</span>
   </div>
 
-  <div style="height:1px;background:var(--border);margin:4px 0;"></div>
+  <div class="edit-only" style="height:1px;background:var(--border);margin:4px 0;"></div>
 
   <div class="tool-row" id="btn-labels" onclick="toggleLabels()">
     <span class="tool-icon" style="font-size:10px;font-weight:700">ABC</span><span>Toggle Labels</span>
@@ -266,23 +273,23 @@ select.fld option{background:var(--bg3);}
 
   <div style="height:1px;background:var(--border);margin:4px 0;"></div>
 
-  <div class="tool-row" id="btn-trash" onclick="trashSelected()" style="opacity:0.3">
+  <div class="tool-row edit-only" id="btn-trash" onclick="trashSelected()" style="opacity:0.3">
     <span class="tool-icon" style="color:var(--red)">🗑</span><span>Delete Selected</span>
   </div>
   <div class="tool-row" id="btn-location" onclick="toggleLocation()">
     <span class="tool-icon">📍</span><span>My Location</span>
   </div>
-  <div class="tool-row" id="btn-droppin" onclick="dropPinAtLocation();closeToolbar()">
+  <div class="tool-row edit-only" id="btn-droppin" onclick="dropPinAtLocation();closeToolbar()">
     <span class="tool-icon">📌</span><span>Drop Pin Here</span>
   </div>
 
-  <div class="tool-row" onclick="openSheet('nudge');closeToolbar()">
+  <div class="tool-row edit-only" onclick="openSheet('nudge');closeToolbar()">
     <span class="tool-icon">⊹</span><span>Nudge All Tags</span>
   </div>
-  <div class="tool-row" onclick="openPrefixSheet();closeToolbar()">
+  <div class="tool-row edit-only" onclick="openPrefixSheet();closeToolbar()">
     <span class="tool-icon">🏷</span><span>Label Prefix: <span id="prefix-display">BF</span></span>
   </div>
-  <div class="tool-row" onclick="openBatchSheet();closeToolbar()">
+  <div class="tool-row edit-only" onclick="openBatchSheet();closeToolbar()">
     <span class="tool-icon">⊡</span><span>Batch Draw Boxes</span>
   </div>
 
@@ -754,48 +761,48 @@ select.fld option{background:var(--bg3);}
 <div class="sheet" id="sheet-grid">
   <div class="sh"></div>
   <div class="sheet-head">
-    <span class="sheet-title">⊞ GRID SETTINGS</span>
+    <span class="sheet-title">⊞ GRID</span>
     <button onclick="closeSheet()" style="background:none;border:none;color:var(--text2);font-size:24px;cursor:pointer;padding:0 2px;line-height:1;margin-left:auto;">×</button>
   </div>
   <div class="sheet-body" style="padding:16px;">
-    <div style="font-size:11px;color:var(--text2);margin-bottom:14px;text-align:center;">
-      Type start and end zone addresses
+    <div class="edit-only" style="font-size:11px;color:var(--text2);margin-bottom:14px;text-align:center;">
+      Type start and end zone addresses (like 1A and 56G)
     </div>
-    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+    <div class="edit-only" style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
       <div style="flex:1;">
         <div style="font-size:10px;color:var(--text2);margin-bottom:4px;letter-spacing:0.08em;">START</div>
-        <input type="text" id="grid-start" value="A1" maxlength="6"
+        <input type="text" id="grid-start" value="1A" maxlength="8"
           style="width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;
           color:#e0f0ff;padding:12px;font-size:18px;text-align:center;font-family:'IBM Plex Mono',monospace;box-sizing:border-box;"
-          oninput="updateGridLive()" placeholder="A1">
+          oninput="updateGridPreviewLabel()" placeholder="1A">
       </div>
       <div style="font-size:20px;color:var(--text3);margin-top:16px;">→</div>
       <div style="flex:1;">
         <div style="font-size:10px;color:var(--text2);margin-bottom:4px;letter-spacing:0.08em;">END</div>
-        <input type="text" id="grid-end" value="G56" maxlength="6"
+        <input type="text" id="grid-end" value="56G" maxlength="8"
           style="width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;
           color:#e0f0ff;padding:12px;font-size:18px;text-align:center;font-family:'IBM Plex Mono',monospace;box-sizing:border-box;"
-          oninput="updateGridLive()" placeholder="G23">
+          oninput="updateGridPreviewLabel()" placeholder="70R">
       </div>
     </div>
-    <div id="grid-preview-label" style="font-size:11px;color:var(--cyan);text-align:center;margin-bottom:14px;min-height:16px;"></div>
-    <div style="margin-bottom:14px;">
+    <div id="grid-preview-label" class="edit-only" style="font-size:11px;color:var(--cyan);text-align:center;margin-bottom:14px;min-height:16px;"></div>
+    <div class="edit-only" style="margin-bottom:14px;">
       <div style="font-size:10px;color:var(--text2);margin-bottom:6px;letter-spacing:0.08em;">ORIENTATION</div>
       <div style="display:flex;gap:6px;">
         <button id="grid-orient-v" class="bld-btn on" style="flex:1;font-size:12px;" onclick="setGridOrientation('vertical')">Letters ↕ top→bottom</button>
         <button id="grid-orient-h" class="bld-btn" style="flex:1;font-size:12px;" onclick="setGridOrientation('horizontal')">Letters ↔ left→right</button>
       </div>
     </div>
-    <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;">
+    <div class="edit-only" style="display:flex;gap:10px;align-items:center;margin-bottom:16px;">
       <label style="font-size:12px;color:var(--text2);flex-shrink:0;">Opacity</label>
       <input type="range" id="grid-opacity" min="5" max="60" value="20"
-        style="flex:1;" oninput="updateGridLive()">
+        style="flex:1;" oninput="updateGridLive()" onchange="applyGrid()">
       <span id="grid-opacity-val" style="font-size:12px;color:var(--text2);width:30px;text-align:right;">20%</span>
     </div>
     <div style="margin-bottom:14px;">
       <div style="font-size:10px;color:var(--text2);margin-bottom:6px;letter-spacing:0.08em;">GO TO SECTION</div>
       <div style="display:flex;gap:6px;">
-        <input type="text" id="grid-goto" maxlength="6" placeholder="e.g. 24G or B7"
+        <input type="text" id="grid-goto" maxlength="6" placeholder="e.g. 70R"
           style="flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:8px;
           color:#e0f0ff;padding:10px;font-size:16px;text-align:center;font-family:'IBM Plex Mono',monospace;box-sizing:border-box;"
           onkeydown="if(event.key==='Enter')gotoGridSection()">
@@ -803,11 +810,11 @@ select.fld option{background:var(--bg3);}
       </div>
       <div id="grid-goto-msg" style="font-size:11px;color:var(--text2);margin-top:4px;min-height:14px;text-align:center;"></div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:8px;">
-      <button class="btn btn-cyan" style="flex:1;padding:12px;" onclick="applyGrid();closeSheet()">Apply</button>
+    <div class="edit-only" style="display:flex;gap:8px;margin-bottom:8px;">
+      <button class="btn btn-cyan" style="flex:1;padding:12px;" onclick="if(applyGrid()!==false)closeSheet()">Apply</button>
       <button class="btn btn-ghost" style="flex:1;padding:12px;" onclick="closeSheet();startGridDraw()">Redraw</button>
     </div>
-    <button class="btn btn-red" style="width:100%;padding:12px;" onclick="hideGrid();closeSheet()">Hide Grid</button>
+    <button class="btn btn-red edit-only" style="width:100%;padding:12px;" onclick="hideGrid();closeSheet()">Hide Grid</button>
   </div>
 </div>
 
@@ -1220,11 +1227,11 @@ function saveSites(){
 function getActiveSite(){return sites.find(s=>s.id===activeSiteId)||sites[0];}
 function restoreGridForSite(ns){
   gridBounds=ns.gridBounds||null;
-  gridStart=ns.gridStart||'A1';
-  gridEnd=ns.gridEnd||'G56';
+  gridStart=normAddr(ns.gridStart,'1A');
+  gridEnd=normAddr(ns.gridEnd,'56G');
   gridOrientation=ns.gridOrientation||'vertical';
-  if(gridBounds&&gridVisible) drawGridFromBounds(gridBounds);
-  else if(!gridBounds) clearGrid();
+  if(gridBounds&&map) drawGridFromBounds(gridBounds);
+  else removeGridLayers();
 }
 function switchSite(id){
   const cur=sites.find(s=>s.id===activeSiteId);
@@ -1277,6 +1284,7 @@ function initMap(){
   map.on('moveend',()=>{
     const s=sites.find(s=>s.id===activeSiteId);
     if(s){const c=map.getCenter();s.lat=c.lat;s.lng=c.lng;s.zoom=map.getZoom();}
+    scheduleGridLabels();
   });
 }
 
@@ -1474,6 +1482,28 @@ function deleteSelectedAndClose(){
   if(selected)deleteRect(selected);
 }
 
+// ── Spectator / edit mode ──────────────────────────────────────────────────
+let editMode=false;
+function setEditMode(on){
+  editMode=!!on;
+  document.body.classList.toggle('spectator',!editMode);
+  const b=document.getElementById('btn-edit-toggle');
+  if(b){b.textContent=editMode?'✓ DONE':'✏️ EDIT';b.classList.toggle('on',editMode);}
+  if(!editMode){
+    mode='pan';
+    cancelGridCorner();
+    cancelFirstCorner();
+    batchMode=false;batchPendingBounds=null;batchDrawn=[];
+    hideBatchPopup();
+    const lbl=document.getElementById('draw-mode-label');if(lbl)lbl.textContent='Draw Mode: OFF';
+    const ic=document.getElementById('draw-mode-icon');if(ic)ic.textContent='👁';
+    if(document.getElementById('sheet-edit')?.classList.contains('open'))closeSheet();
+  }
+  updateHint();
+  updateGridToolRow();
+}
+function toggleEditMode(){ setEditMode(!editMode); }
+
 // ── Building filter ────────────────────────────────────────────────────────
 function setFilterBuilding(b){
   filterBuilding=b;
@@ -1539,7 +1569,7 @@ function openViewSheet(id){
         </div>`).join('')}
     </div>`:''}
     <button class="btn btn-cyan" style="width:100%;padding:14px;margin-bottom:8px;"
-      onclick="closeSheet();selectRect('${r.id}',true);setTimeout(()=>openSheet('edit'),80)">&#x270F; EDIT THIS TAG</button>
+      onclick="setEditMode(true);closeSheet();selectRect('${r.id}',true);setTimeout(()=>openSheet('edit'),80)">&#x270F; EDIT THIS TAG</button>
     <button class="btn btn-ghost" style="width:100%;padding:12px;" onclick="closeSheet()">CLOSE</button>
   `;
   openSheet('view');
@@ -1641,6 +1671,7 @@ document.addEventListener('click',e=>{
 });
 
 function toggleMode(){
+  if(!editMode)return;
   mode=mode==='draw'?'pan':'draw';
   if(mode==='pan')cancelFirstCorner();
   const lbl=document.getElementById('draw-mode-label');
@@ -1959,7 +1990,7 @@ function renderTicketsPanel(){
       </div>`).join('');
   }
   const nav=document.getElementById('nav-open-count');
-  nav.textContent=open.length;nav.style.display=open.length?'inline':'none';
+  if(nav){nav.textContent=open.length;nav.style.display=open.length?'inline':'none';}
 }
 function switchTicketTab(tab){
   ticketTab=tab;
@@ -2673,20 +2704,29 @@ let gridBounds = null;
 let gridFirstCorner = null;
 let gridCornerMarker = null;
 let gridPrevMode = 'draw';
-let gridStart = 'A1';
+let gridStart = '1A';
 let gridOrientation = 'vertical'; // 'vertical' = letters top→bottom, 'horizontal' = letters left→right
-let gridEnd = 'G56';
+let gridEnd = '56G';
 
-// Parse address like "B4" → {col:1, row:3} (0-indexed)
-function parseGridAddr(s){
-  const m = s.trim().toUpperCase().match(/^([A-Z]+)(\d+)$/);
-  if(!m) return null;
-  let col = 0;
-  for(let i=0;i<m[1].length;i++) col = col*26 + (m[1].charCodeAt(i)-64);
-  col--; // 0-indexed
-  const row = parseInt(m[2]) - 1;
-  return {col, row};
+// Parse "70R" or "R70" -> {col,row} (0-indexed). Number-first is the display format.
+function parseGridAddr(str){
+  str=(str||'').trim().toUpperCase();
+  let m=str.match(/^(\d+)([A-Z]+)$/), num, let_;
+  if(m){num=m[1];let_=m[2];}
+  else{
+    m=str.match(/^([A-Z]+)(\d+)$/);
+    if(!m) return null;
+    let_=m[1];num=m[2];
+  }
+  let col=0;
+  for(let i=0;i<let_.length;i++) col = col*26 + (let_.charCodeAt(i)-64);
+  col--;
+  const row=parseInt(num,10)-1;
+  if(col<0||row<0) return null;
+  return {col,row};
 }
+function formatAddr(col,row){ return (row+1)+colLabel(col); }
+function normAddr(str,fallback){ const p=parseGridAddr(str); return p?formatAddr(p.col,p.row):fallback; }
 
 // Convert 0-indexed col to letter(s): 0→A, 25→Z, 26→AA
 function colLabel(n){
@@ -2696,11 +2736,30 @@ function colLabel(n){
   return s;
 }
 
-function drawGridFromBounds(b){
+const GRID_MAX_CELLS=3000;   // refuse grids bigger than this
+const GRID_LABEL_MAX=450;    // only draw labels when this few cells are on screen
+let gridGeom=null, _gridLblRAF=0;
+
+function updateGridToolRow(){
+  const row=document.getElementById('btn-grid');
+  const lbl=document.getElementById('grid-tool-label');
+  if(lbl) lbl.textContent=!gridVisible?'Draw Grid':(editMode?'Grid Settings':'Go To Section');
+  if(row) row.classList.toggle('edit-only',!gridVisible);
+}
+
+function removeGridLayers(){
   if(gridLayer){ gridLayer.remove(); gridLayer=null; }
   if(gridLabelLayer){ gridLabelLayer.remove(); gridLabelLayer=null; }
+  gridGeom=null;
+  gridVisible=false;
+  updateGridToolRow();
+}
+
+function drawGridFromBounds(b){
+  removeGridLayers();
   const sw = L.latLng(Math.min(b[0][0],b[1][0]), Math.min(b[0][1],b[1][1]));
   const ne = L.latLng(Math.max(b[0][0],b[1][0]), Math.max(b[0][1],b[1][1]));
+  gridBounds = [[sw.lat,sw.lng],[ne.lat,ne.lng]];
   const start = parseGridAddr(gridStart);
   const end = parseGridAddr(gridEnd);
   if(!start||!end) return;
@@ -2708,31 +2767,50 @@ function drawGridFromBounds(b){
   const startRow=Math.min(start.row,end.row), endRow=Math.max(start.row,end.row);
   const cols = endCol - startCol + 1;
   const rows = endRow - startRow + 1;
+  if(cols*rows>GRID_MAX_CELLS||!map) return;
   const latSpan = ne.lat - sw.lat;
   const lngSpan = ne.lng - sw.lng;
   const op = gridOpacityPct / 100;
-  const polylines = [];
   const vert = gridOrientation !== 'horizontal';
-  // vert: letters top→bottom (dLat per letter band, dLng per number band)
-  // horz: letters left→right (dLng per letter band, dLat per number band)
-  const dLat = vert ? latSpan / cols : latSpan / rows;
-  const dLng = vert ? lngSpan / rows : lngSpan / cols;
-  if(vert){
-    for(let c=0;c<=cols;c++){const lat=sw.lat+c*dLat;polylines.push(L.polyline([[lat,sw.lng],[lat,ne.lng]],{color:'#00E5FF',weight:c===0||c===cols?1.5:0.8,opacity:op,interactive:false}));}
-    for(let r=0;r<=rows;r++){const lng=sw.lng+r*dLng;polylines.push(L.polyline([[sw.lat,lng],[ne.lat,lng]],{color:'#00E5FF',weight:r===0||r===rows?1.5:0.8,opacity:op,interactive:false}));}
-  }else{
-    for(let c=0;c<=cols;c++){const lng=sw.lng+c*dLng;polylines.push(L.polyline([[sw.lat,lng],[ne.lat,lng]],{color:'#00E5FF',weight:c===0||c===cols?1.5:0.8,opacity:op,interactive:false}));}
-    for(let r=0;r<=rows;r++){const lat=sw.lat+r*dLat;polylines.push(L.polyline([[lat,sw.lng],[lat,ne.lng]],{color:'#00E5FF',weight:r===0||r===rows?1.5:0.8,opacity:op,interactive:false}));}
-  }
-  gridLayer = L.layerGroup(polylines).addTo(map);
-  // Zone labels inside each cell
-  const markers = [];
-  for(let c=0;c<cols;c++){
-    for(let r=0;r<rows;r++){
-      const cellLat = vert ? sw.lat+(c+0.5)*dLat : sw.lat+(r+0.5)*dLat;
-      const cellLng = vert ? sw.lng+(r+0.5)*dLng : sw.lng+(c+0.5)*dLng;
-      const label = colLabel(startCol+c) + (startRow+r+1);
-      const icon = L.divIcon({
+  // vert: letters top→bottom. nLat bands are letters, nLng bands are numbers.
+  // horizontal: letters left→right. nLat bands are numbers, nLng bands are letters.
+  const nLat = vert ? cols : rows;
+  const nLng = vert ? rows : cols;
+  const dLat = latSpan / nLat;
+  const dLng = lngSpan / nLng;
+  // One path for all interior lines and one for the border (instead of ~90 separate layers)
+  const inner=[];
+  for(let i=1;i<nLat;i++){const lat=sw.lat+i*dLat;inner.push([[lat,sw.lng],[lat,ne.lng]]);}
+  for(let j=1;j<nLng;j++){const lng=sw.lng+j*dLng;inner.push([[sw.lat,lng],[ne.lat,lng]]);}
+  const edge=[[sw.lat,sw.lng],[sw.lat,ne.lng],[ne.lat,ne.lng],[ne.lat,sw.lng],[sw.lat,sw.lng]];
+  gridLayer = L.layerGroup([
+    L.polyline(inner,{color:'#00E5FF',weight:0.8,opacity:op,interactive:false}),
+    L.polyline(edge,{color:'#00E5FF',weight:1.5,opacity:op,interactive:false})
+  ]).addTo(map);
+  gridGeom={sw,dLat,dLng,nLat,nLng,vert,startCol,startRow,op};
+  gridVisible = true;
+  updateGridToolRow();
+  renderGridLabels();
+}
+
+// Only the labels inside the current view are drawn, and none at all when too many would show.
+function renderGridLabels(){
+  if(gridLabelLayer){ gridLabelLayer.remove(); gridLabelLayer=null; }
+  const g=gridGeom;
+  if(!g||!gridVisible||!map) return;
+  const vb=map.getBounds().pad(0.1);
+  const i0=Math.max(0,Math.floor((vb.getSouth()-g.sw.lat)/g.dLat));
+  const i1=Math.min(g.nLat-1,Math.floor((vb.getNorth()-g.sw.lat)/g.dLat));
+  const j0=Math.max(0,Math.floor((vb.getWest()-g.sw.lng)/g.dLng));
+  const j1=Math.min(g.nLng-1,Math.floor((vb.getEast()-g.sw.lng)/g.dLng));
+  if(i1<i0||j1<j0) return;
+  if((i1-i0+1)*(j1-j0+1)>GRID_LABEL_MAX) return;
+  const op=g.op, markers=[];
+  for(let i=i0;i<=i1;i++){
+    for(let j=j0;j<=j1;j++){
+      const c=g.vert?i:j, r=g.vert?j:i;
+      const label=formatAddr(g.startCol+c,g.startRow+r);
+      const icon=L.divIcon({
         html:`<div style="color:#fff;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;
           opacity:${Math.min(op*4,1)};white-space:nowrap;
           text-shadow:0 0 6px #000,0 0 3px #000,0 0 2px #000;
@@ -2740,32 +2818,42 @@ function drawGridFromBounds(b){
           pointer-events:none;">${label}</div>`,
         className:'', iconSize:[36,16], iconAnchor:[18,8]
       });
-      markers.push(L.marker([cellLat,cellLng],{icon,interactive:false,zIndexOffset:-100}));
+      markers.push(L.marker([g.sw.lat+(i+0.5)*g.dLat,g.sw.lng+(j+0.5)*g.dLng],{icon,interactive:false,zIndexOffset:-100}));
     }
   }
-  gridLabelLayer = L.layerGroup(markers).addTo(map);
-  gridVisible = true;
-  gridBounds = [[sw.lat,sw.lng],[ne.lat,ne.lng]];
-  const lbl = document.getElementById('grid-tool-label');
-  if(lbl) lbl.textContent = 'Grid Settings';
+  gridLabelLayer=L.layerGroup(markers).addTo(map);
+}
+function scheduleGridLabels(){
+  if(!gridVisible||_gridLblRAF) return;
+  _gridLblRAF=requestAnimationFrame(()=>{_gridLblRAF=0;renderGridLabels();});
 }
 
 function hideGrid(){
-  if(gridLayer){ gridLayer.remove(); gridLayer=null; }
-  if(gridLabelLayer){ gridLabelLayer.remove(); gridLabelLayer=null; }
-  gridVisible = false;
+  removeGridLayers();
   gridBounds = null;
   cancelGridCorner();
-  const lbl = document.getElementById('grid-tool-label');
-  if(lbl) lbl.textContent = 'Draw Grid';
+  saveSites();
+}
+
+function syncGridInputs(){
+  const stEl=document.getElementById('grid-start');
+  const enEl=document.getElementById('grid-end');
+  const opEl=document.getElementById('grid-opacity');
+  if(stEl) stEl.value=gridStart;
+  if(enEl) enEl.value=gridEnd;
+  if(opEl){ opEl.value=gridOpacityPct; const v=document.getElementById('grid-opacity-val');if(v)v.textContent=gridOpacityPct+'%'; }
+  document.getElementById('grid-orient-v')?.classList.toggle('on',gridOrientation!=='horizontal');
+  document.getElementById('grid-orient-h')?.classList.toggle('on',gridOrientation==='horizontal');
+  updateGridPreviewLabel();
 }
 
 function toggleGrid(){
-  if(gridVisible) openSheet('grid');
-  else startGridDraw();
+  if(gridVisible){ syncGridInputs(); openSheet('grid'); }
+  else if(editMode) startGridDraw();
 }
 
 function startGridDraw(){
+  if(!editMode) return;
   gridPrevMode = mode;
   mode = 'grid';
   cancelGridCorner();
@@ -2786,14 +2874,8 @@ function handleGridTap(ll){
     cancelGridCorner();
     mode = gridPrevMode;
     drawGridFromBounds(b);
-    // sync sheet inputs
-    const stEl=document.getElementById('grid-start');
-    const enEl=document.getElementById('grid-end');
-    const opEl=document.getElementById('grid-opacity');
-    if(stEl) stEl.value=gridStart;
-    if(enEl) enEl.value=gridEnd;
-    if(opEl){ opEl.value=gridOpacityPct; const v=document.getElementById('grid-opacity-val');if(v)v.textContent=gridOpacityPct+'%'; }
-    updateGridPreviewLabel();
+    saveSites();
+    syncGridInputs();
     openSheet('grid');
     updateStatusBar();
   }
@@ -2812,9 +2894,11 @@ function updateGridPreviewLabel(){
   if(!stEl||!enEl){el.textContent='';return;}
   const s=parseGridAddr(stEl.value);
   const e=parseGridAddr(enEl.value);
-  if(!s||!e){el.textContent='Invalid address';return;}
+  if(!s||!e){el.style.color='var(--text2)';el.textContent='Type an address like 70R';return;}
   const cols=Math.abs(e.col-s.col)+1;
   const rows=Math.abs(e.row-s.row)+1;
+  if(cols*rows>GRID_MAX_CELLS){el.style.color='var(--red)';el.textContent=`Too many zones (${cols*rows}). Max is ${GRID_MAX_CELLS}.`;return;}
+  el.style.color='var(--cyan)';
   el.textContent=`${cols} columns × ${rows} rows = ${cols*rows} zones`;
 }
 
@@ -2822,27 +2906,33 @@ function setGridOrientation(o){
   gridOrientation=o;
   document.getElementById('grid-orient-v').classList.toggle('on',o==='vertical');
   document.getElementById('grid-orient-h').classList.toggle('on',o==='horizontal');
-  // Don't redraw immediately — user hits Apply
+  // Nothing redraws until Apply
 }
+
+// Reads the sheet and redraws once. Returns false if the entries are not usable.
 function applyGrid(){
   const stEl=document.getElementById('grid-start');
   const enEl=document.getElementById('grid-end');
   const opEl=document.getElementById('grid-opacity');
-  if(stEl&&parseGridAddr(stEl.value)) gridStart=stEl.value.trim().toUpperCase();
-  if(enEl&&parseGridAddr(enEl.value)) gridEnd=enEl.value.trim().toUpperCase();
+  if(stEl&&enEl){
+    const s=parseGridAddr(stEl.value), e=parseGridAddr(enEl.value);
+    if(!s||!e){updateGridPreviewLabel();return false;}
+    const cells=(Math.abs(e.col-s.col)+1)*(Math.abs(e.row-s.row)+1);
+    if(cells>GRID_MAX_CELLS){updateGridPreviewLabel();return false;}
+    gridStart=formatAddr(s.col,s.row);
+    gridEnd=formatAddr(e.col,e.row);
+    stEl.value=gridStart; enEl.value=gridEnd;
+  }
   if(opEl) gridOpacityPct=parseInt(opEl.value);
   if(gridBounds) drawGridFromBounds(gridBounds);
+  saveSites();
 }
 
-let _gridLiveTimer=null;
+// Slider only updates its number while moving. The grid redraws when you let go.
 function updateGridLive(){
   const opEl=document.getElementById('grid-opacity');
   const valEl=document.getElementById('grid-opacity-val');
   if(opEl&&valEl) valEl.textContent=opEl.value+'%';
-  updateGridPreviewLabel();
-  // Debounce: only redraw 300ms after the user stops moving the slider
-  clearTimeout(_gridLiveTimer);
-  _gridLiveTimer=setTimeout(()=>{ if(gridVisible&&gridBounds) applyGrid(); },300);
 }
 
 function gotoGridSection(){
@@ -2874,7 +2964,7 @@ function gotoGridSection(){
   const cellLat=vert?sw.lat+(c+0.5)*dLat:sw.lat+(r+0.5)*dLat;
   const cellLng=vert?sw.lng+(r+0.5)*dLng:sw.lng+(c+0.5)*dLng;
   map.flyTo([cellLat,cellLng],map.getZoom()<18?18:map.getZoom(),{duration:0.8});
-  if(msg){msg.style.color='var(--cyan)';msg.textContent='→ '+colLabel(parsed.col)+(parsed.row+1);}
+  if(msg){msg.style.color='var(--cyan)';msg.textContent='→ '+formatAddr(parsed.col,parsed.row);}
 }
 function attachGridRedraw(){}
 
@@ -3328,6 +3418,7 @@ function closeMenu(){
 // ── Sheets ─────────────────────────────────────────────────────────────────
 const SHEETS=['view','edit','pm','ticket','ticket-detail','history','changelog','nudge','assign','grid','new-site','schedule-new','add-employee','add-shift','new-topic','prefix','batch'];
 function openSheet(name){
+  if(name==='edit'&&!editMode){ if(selected)openViewSheet(selected); return; }
   SHEETS.forEach(s=>document.getElementById(`sheet-${s}`)?.classList.remove('open'));
   document.getElementById('dimmer').classList.add('open');
   const el=document.getElementById(`sheet-${name}`);
@@ -3347,7 +3438,7 @@ function closeSheet(){
 function updateHint(){
   const el=document.getElementById('hintbar');
   const cancelBtn=(fn)=>`<button onclick="${fn}" style="background:none;border:1px solid #2a3a4a;color:#5a7a90;border-radius:6px;padding:1px 7px;font-size:9px;cursor:pointer;margin-left:8px;font-family:IBM Plex Mono,monospace">CANCEL</button>`;
-  if(mode==='pan'){el.className='';el.innerHTML='TAP ANY TAG TO VIEW IT  ·  DRAW MODE OFF';}
+  if(mode==='pan'){el.className='';el.innerHTML=editMode?'EDIT MODE  ·  TURN ON DRAW MODE IN TOOLS TO ADD TAGS':'SPECTATOR MODE  ·  TAP ANY TAG TO VIEW IT';}
   else if(mode==='grid'&&gridFirstCorner){el.className='first';el.innerHTML='TAP OPPOSITE CORNER'+cancelBtn("cancelGridCorner();mode=gridPrevMode;updateStatusBar()");}
   else if(mode==='grid'){el.className='first';el.innerHTML='TAP FIRST CORNER OF GRID'+cancelBtn("mode=gridPrevMode;updateStatusBar()");}
   else if(firstCorner&&batchMode){el.className='first';el.innerHTML='BATCH — TAP OPPOSITE CORNER'+cancelBtn("cancelFirstCorner();cancelBatch()");}
@@ -3364,9 +3455,9 @@ function updateTicketBadge(){
   const open=rects.reduce((n,r)=>n+(r.pm?.tickets||[]).filter(t=>t.status==='open').length,0);
   const badge=document.getElementById('ticket-badge');
   if(badge){badge.textContent=open;badge.style.display=open>0?'block':'none';}
-  document.getElementById('fab-count').textContent=open;
+  const fc=document.getElementById('fab-count');if(fc)fc.textContent=open;
   const nav=document.getElementById('nav-open-count');
-  nav.textContent=open;nav.style.display=open>0?'inline':'none';
+  if(nav){nav.textContent=open;nav.style.display=open>0?'inline':'none';}
 }
 function updateFAB(){
   const open=rects.reduce((n,r)=>n+(r.pm?.tickets||[]).filter(t=>t.status==='open').length,0);
@@ -3375,8 +3466,8 @@ function updateFAB(){
 }
 function updateSiteTitle(){
   const s=getActiveSite();const name=s?.name||'FACILITYTAG';
-  document.getElementById('site-title').textContent=name.length>18?name.slice(0,18)+'…':name;
-  document.getElementById('menu-site-name').textContent=name;
+  const t=document.getElementById('site-title');if(t)t.textContent=name.length>18?name.slice(0,18)+'…':name;
+  const m=document.getElementById('menu-site-name');if(m)m.textContent=name;
 }
 
 // ── Settings / Sites ───────────────────────────────────────────────────────
@@ -3439,10 +3530,9 @@ function loadFile(input){
         sites=sess.sites;activeSiteId=sess.activeSiteId||sess.sites[0].id;
         const active=sites.find(s=>s.id===activeSiteId);
         rects=active?.rects||[];
-        if(active){gridBounds=active.gridBounds||null;gridStart=active.gridStart||'A1';gridEnd=active.gridEnd||'G56';gridOrientation=active.gridOrientation||'vertical';}
         hist={stack:[JSON.parse(JSON.stringify(rects))],idx:0};
         if(map&&active)map.setView([active.lat,active.lng],active.zoom||17);
-        if(gridBounds&&gridVisible) setTimeout(()=>drawGridFromBounds(gridBounds),200);
+        if(active) restoreGridForSite(active);
       }else if(sess.rects){
         rects=sess.rects.map(r=>({assignedTo:'',building:'',pm:{schedule:null,history:[],tickets:[]},...r}));
         hist={stack:[JSON.parse(JSON.stringify(rects))],idx:0};
@@ -3470,17 +3560,29 @@ function exportCSV(){
 
 // ── Boot ───────────────────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded',()=>{
+  const safe=fn=>{try{fn();}catch(e){console.error(fn.name||'boot step',e);}};
   loadSites();loadCrew();loadNotes();loadChecklist();attachGridRedraw();
   const active=getActiveSite();
   rects=active?.rects||[];
-  if(active){gridBounds=active.gridBounds||null;gridStart=active.gridStart||'A1';gridEnd=active.gridEnd||'G56';gridOrientation=active.gridOrientation||'vertical';}
+  if(active){
+    gridBounds=active.gridBounds||null;
+    gridStart=normAddr(active.gridStart,'1A');
+    gridEnd=normAddr(active.gridEnd,'56G');
+    gridOrientation=active.gridOrientation||'vertical';
+  }
   hist={stack:[JSON.parse(JSON.stringify(rects))],idx:0};
-  initMap();updateUndoRedo();updateSiteTitle();updateHint();updateTagCount();updateTicketBadge();
-  setTimeout(()=>{ map&&map.invalidateSize(true); syncLayers(); if(gridBounds&&gridVisible) drawGridFromBounds(gridBounds); }, 300);
-  setTimeout(()=>{ map&&map.invalidateSize(true); syncLayers(); }, 800);
+  initMap();
+  // Each step is isolated so one failure can never stop the tags from drawing.
+  [updateUndoRedo,updateSiteTitle,updateHint,updateTagCount,updateTicketBadge].forEach(safe);
+  safe(()=>setEditMode(false));
+  safe(syncLayers);
+  safe(()=>{ if(gridBounds) drawGridFromBounds(gridBounds); });
+  const refresh=()=>{ if(!map)return; map.invalidateSize(true); safe(syncLayers); safe(renderGridLabels); };
+  setTimeout(refresh,300);
+  setTimeout(refresh,800);
   setTimeout(()=>map&&map.invalidateSize(true),1500);
-  window.addEventListener('resize',()=>{ map&&map.invalidateSize(true); syncLayers(); });
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){ map&&map.invalidateSize(true); syncLayers(); }});
+  window.addEventListener('resize',refresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
 });
 </script>
 </body>
