@@ -1279,8 +1279,18 @@ function loadEmbedded(){
 }
 // One time fix: cut 51A to 70A (empty ground) out of the main B building zone by splitting it in two
 function migrateBZone(){
+  let changed=false;
   try{
-    sites.forEach(site=>{ const z=(site.zones||[]).find(x=>x.id==='x54g30o'); if(z&&z.snap===undefined) z.snap=true; });
+    // Rescue: a site saved with no fans gets them back from the built-in data
+    const emb=loadEmbedded();
+    if(emb&&emb.sites) sites.forEach(site=>{
+      if(site.rects&&site.rects.length) return;
+      const e=emb.sites.find(x=>x.id===site.id);
+      if(e&&e.rects&&e.rects.length){ site.rects=JSON.parse(JSON.stringify(e.rects)); changed=true; }
+    });
+  }catch(e){}
+  try{
+    sites.forEach(site=>{ const z=(site.zones||[]).find(x=>x.id==='x54g30o'); if(z&&z.snap===undefined){ z.snap=true; changed=true; } });
     sites.forEach(site=>{
       const zs=site.zones||[]; const z=zs.find(x=>x.id==='t7k3o6w'&&x.building==='B'&&!x.split);
       const def=(site.grids||[]).find(x=>x.building==='B');
@@ -1294,10 +1304,11 @@ function migrateBZone(){
       const cutLat=nlat-dLat, cutLng=slng+50*dLng;   // top row (A), numbers 51 and up
       const b=zoneBox(z);
       if(!(cutLat>b.zs&&cutLat<b.zn&&cutLng>b.zw&&cutLng<b.ze)) return;
-      z.bounds=[[b.zs,b.zw],[cutLat,b.ze]]; z.split=true;
+      changed=true; z.bounds=[[b.zs,b.zw],[cutLat,b.ze]]; z.split=true;
       zs.push({id:'t7k3o6w2',building:'B',bounds:[[cutLat,b.zw],[b.zn,cutLng]],split:true});
     });
-    saveSites();
+    // write the sites array itself: saveSites() would store the not yet loaded fan list and wipe the fans
+    if(changed) localStorage.setItem('ft_sites',JSON.stringify(sites));
   }catch(e){}
 }
 
